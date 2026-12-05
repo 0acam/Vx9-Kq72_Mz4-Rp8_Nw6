@@ -1,5 +1,13 @@
 window.VOUCH_IMAGES = [
   {
+    "file": "image.png",
+    "added": "2026-12-05T18:40:42-05:00"
+  },
+  {
+    "file": "vouch7.webp",
+    "added": "2026-12-05T18:40:42-05:00"
+  },
+  {
     "file": "vouch5.webp",
     "added": "2026-12-05T18:29:27-05:00"
   },
