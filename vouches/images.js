@@ -1,0 +1,1 @@
+window.VOUCH_IMAGES = [];

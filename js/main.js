@@ -5,7 +5,22 @@
   };
   const IMAGE_DIR = "vouches/images/";
 
-  const vouches = Array.isArray(window.VOUCHES) ? window.VOUCHES.slice() : [];
+  const manual = Array.isArray(window.VOUCHES) ? window.VOUCHES.slice() : [];
+  const found = Array.isArray(window.VOUCH_IMAGES) ? window.VOUCH_IMAGES : [];
+  const listed = new Set(
+    manual.map(function (vouch) {
+      return vouch.image;
+    })
+  );
+  const vouches = manual.concat(
+    found
+      .filter(function (item) {
+        return !listed.has(item.file);
+      })
+      .map(function (item) {
+        return { image: item.file, added: item.added };
+      })
+  );
 
   function parseDate(value) {
     if (!value) return null;
@@ -86,14 +101,16 @@
     who.appendChild(el("span", "vouch-name", vouch.name || "Anonymous"));
     const date = parseDate(vouch.date);
     if (date) who.appendChild(el("span", "vouch-date", formatter.format(date)));
-    head.appendChild(who);
-    card.appendChild(head);
+    if (vouch.name || vouch.platform || vouch.date) {
+      head.appendChild(who);
+      card.appendChild(head);
+    }
 
     if (vouch.message) card.appendChild(el("p", "vouch-text", vouch.message));
 
     if (vouch.image) {
-      const src = IMAGE_DIR + vouch.image;
-      const alt = "Vouch from " + (vouch.name || "a user");
+      const src = IMAGE_DIR + encodeURIComponent(vouch.image);
+      const alt = vouch.name ? "Vouch from " + vouch.name : "Vouch screenshot";
       const button = el("button", "shot");
       button.type = "button";
       button.setAttribute("aria-label", "View full image: " + alt);
@@ -115,8 +132,8 @@
   const empty = document.getElementById("vouch-empty");
 
   vouches.sort(function (a, b) {
-    const da = parseDate(a.date);
-    const db = parseDate(b.date);
+    const da = parseDate(a.date || a.added);
+    const db = parseDate(b.date || b.added);
     if (da && db) return db - da;
     if (da) return -1;
     if (db) return 1;
