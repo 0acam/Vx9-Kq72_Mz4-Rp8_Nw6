@@ -13,7 +13,7 @@ Static profile site. No build step, no dependencies.
 index.html
 css/style.css
 js/main.js
-assets/            avatar, logos, banner
+assets/            favicon, logos, banner
 vouches/
   vouches.js       list of vouches
   images/          vouch screenshots
@@ -43,10 +43,6 @@ window.VOUCHES = [
 - `image` is the file name inside `vouches/images/`.
 
 The vouch count in the header and sidebar updates automatically.
-
-## Profile picture
-
-Add a square image named `avatar.png` to `assets/`. Until then `assets/avatar.svg` is used.
 
 ## Banner
 
