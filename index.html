@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shotflick | Middleman</title>
+<meta name="description" content="shotflick, middleman. Verify the Discord ID before you trade.">
+<meta name="theme-color" content="#0e141a">
+<link rel="icon" type="image/svg+xml" href="assets/avatar.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="banner" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="assets/banner.jpg">
+    <source src="assets/banner.webm" type="video/webm">
+    <source src="assets/banner.mp4" type="video/mp4">
+  </video>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#profile">shotflick</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#profile" data-tab="profile">Profile</a>
+      <a href="#vouches" data-tab="vouches">Vouches <span class="count" data-vouch-count>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="profile" data-panel="profile">
+    <aside class="sidebar">
+      <img class="avatar" src="assets/avatar.png" alt="shotflick" width="128" height="128" onerror="this.onerror=null;this.src='assets/avatar.svg'">
+      <h1>shotflick</h1>
+      <p class="role">Middleman</p>
+      <p class="bio">Middleman for Roblox trades. Confirm my Discord ID before starting any deal.</p>
+
+      <ul class="accounts">
+        <li>
+          <a class="account" href="https://discord.com/users/1382226685788815514" target="_blank" rel="noopener noreferrer">
+            <span class="tile tile-discord"><img src="assets/icons/discord.svg" alt=""></span>
+            <span class="account-text">
+              <span class="account-label">Discord</span>
+              <span class="account-value">shotflick</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="account" href="https://www.roblox.com/user.aspx?username=shotflick" target="_blank" rel="noopener noreferrer">
+            <span class="tile tile-roblox"><img src="assets/icons/roblox.svg" alt=""></span>
+            <span class="account-text">
+              <span class="account-label">Roblox</span>
+              <span class="account-value">shotflick</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="idbox">
+        <span class="account-label">Discord ID</span>
+        <div class="idrow">
+          <code id="discord-id">1382226685788815514</code>
+          <button type="button" class="btn" id="copy-id">Copy</button>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div>
+          <dt>Vouches</dt>
+          <dd data-vouch-count>0</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <div class="content">
+      <section class="card notice">
+        <h2>Verify before you trade</h2>
+        <p>Impersonation is common. Only deal with the Discord account that matches the ID below, and check it yourself instead of trusting a display name or a screenshot.</p>
+        <code class="verify">1382226685788815514</code>
+      </section>
+
+      <section class="card">
+        <h2>How it works</h2>
+        <p>A middleman holds the item so neither side has to go first.</p>
+        <ol class="steps">
+          <li>Both sides agree on the deal and its terms.</li>
+          <li>The seller hands the item to the middleman.</li>
+          <li>The buyer pays the seller.</li>
+          <li>Once the seller confirms payment, the middleman hands the item to the buyer.</li>
+        </ol>
+        <p class="more">Past deals are listed under <a href="#vouches">Vouches</a>.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="vouches" data-panel="vouches" hidden>
+    <div class="vouches-head">
+      <h1>Vouches</h1>
+      <p>Feedback from completed deals.</p>
+    </div>
+    <div class="vouch-grid" id="vouch-list"></div>
+    <div class="empty" id="vouch-empty" hidden>No vouches have been added yet.</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Not affiliated with Roblox Corporation or Discord Inc. Logos belong to their respective owners.</div>
+</footer>
+
+<dialog id="lightbox" aria-label="Vouch image">
+  <img alt="">
+  <button type="button" class="close" data-close aria-label="Close">&times;</button>
+</dialog>
+
+<script src="vouches/vouches.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
