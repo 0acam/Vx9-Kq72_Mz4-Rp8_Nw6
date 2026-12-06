@@ -1,5 +1,29 @@
 window.VOUCH_IMAGES = [
   {
+    "file": "vouch10.webp",
+    "added": "2026-12-05T23:10:20-05:00"
+  },
+  {
+    "file": "vouch11.webp",
+    "added": "2026-12-05T23:10:20-05:00"
+  },
+  {
+    "file": "vouch12.webp",
+    "added": "2026-12-05T23:10:20-05:00"
+  },
+  {
+    "file": "vouch13.webp",
+    "added": "2026-12-05T23:10:20-05:00"
+  },
+  {
+    "file": "vouch8.webp",
+    "added": "2026-12-05T23:10:20-05:00"
+  },
+  {
+    "file": "vouch9.webp",
+    "added": "2026-12-05T23:10:20-05:00"
+  },
+  {
     "file": "image.png",
     "added": "2026-12-05T18:40:42-05:00"
   },
